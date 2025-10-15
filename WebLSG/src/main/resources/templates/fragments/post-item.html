@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<div th:fragment="postItem(post, isAdmin)">
+    <div class="card post-card mb-3">
+        <div class="card-body">
+            <h5 class="card-title" th:text="${post.title}">Заголовок</h5>
+            <p class="card-text post-content" th:text="${post.content}">Содержание</p>
+            <div class="post-meta d-flex justify-content-between align-items-center">
+                <div>
+                    <small th:text="${#temporals.format(post.createdAt, 'dd.MM.yyyy HH:mm')}">Дата</small>
+                    <small class="text-muted ms-2" th:if="${post.author}">
+                        Автор: <span th:text="${post.author.username}">Автор</span>
+                    </small>
+                </div>
+                <button class="btn btn-danger btn-sm"
+                        th:if="${isAdmin}"
+                        hx-delete="@{'/posts/' + ${post.id}}"
+                        hx-target="closest .card"
+                        hx-swap="outerHTML"
+                        hx-confirm="Удалить этот пост?">
+                    🗑️ Удалить
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
